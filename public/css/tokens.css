@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Design Tokens & Color Scheme System
+   Light: "Swiss Banking Minimal" | Dark: "Sovereign Editorial"
+   Follows <meta name="color-scheme"> cascade via :root:has(...) + light-dark()
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Reflect explicit <meta name="color-scheme"> override back to CSS */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Core Surfaces */
+  --bg: light-dark(#f7f6f2, #070b13);
+  --bg-elevated: light-dark(#ffffff, #0d1320);
+  --bg-subtle: light-dark(#eeebe3, #11192a);
+  --bg-glass: light-dark(rgba(247, 246, 242, 0.82), rgba(7, 11, 19, 0.8));
+  --bg-card-hover: light-dark(#fcfbf8, #121b2d);
+
+  /* Ink / Typography */
+  --text: light-dark(#0e1525, #f3f1ea);
+  --text-muted: light-dark(#445063, #9ca8bc);
+  --text-subtle: light-dark(#636f82, #738099);
+
+  /* Executive Accents (Brushed Bronze in Light, Champagne Gold in Dark) */
+  --accent: light-dark(#8a6623, #d4af6a);
+  --accent-strong: light-dark(#6c4e16, #e8ca8c);
+  --accent-ink: light-dark(#ffffff, #070b13);
+  --accent-soft: light-dark(rgba(138, 102, 35, 0.09), rgba(212, 175, 106, 0.12));
+  --accent-border: light-dark(rgba(138, 102, 35, 0.28), rgba(212, 175, 106, 0.3));
+
+  /* Secondary Architectural Navy */
+  --navy: light-dark(#122645, #1e355e);
+  --navy-soft: light-dark(rgba(18, 38, 69, 0.06), rgba(56, 98, 173, 0.14));
+
+  /* Hairline Borders & Dividers */
+  --border: light-dark(rgba(14, 21, 37, 0.1), rgba(243, 241, 234, 0.09));
+  --border-strong: light-dark(rgba(14, 21, 37, 0.2), rgba(243, 241, 234, 0.18));
+
+  /* Interactive Spotlight & Mesh */
+  --spotlight-color: light-dark(rgba(138, 102, 35, 0.14), rgba(212, 175, 106, 0.16));
+  --mesh-gold: light-dark(rgba(168, 126, 48, 0.12), rgba(212, 175, 106, 0.14));
+  --mesh-navy: light-dark(rgba(18, 45, 92, 0.09), rgba(34, 72, 145, 0.22));
+  --grid-line: light-dark(rgba(14, 21, 37, 0.045), rgba(243, 241, 234, 0.04));
+
+  /* Semantic Status */
+  --danger: light-dark(#b42318, #f97066);
+  --danger-bg: light-dark(#fef3f2, rgba(249, 112, 102, 0.12));
+  --success: light-dark(#067647, #32d583);
+  --success-bg: light-dark(#ecfdf3, rgba(50, 213, 131, 0.12));
+
+  /* Shadows */
+  --shadow-sm: light-dark(
+    0 1px 2px rgba(14, 21, 37, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.35)
+  );
+  --shadow-md: light-dark(
+    0 12px 32px -12px rgba(14, 21, 37, 0.12),
+    0 18px 40px -16px rgba(0, 0, 0, 0.6)
+  );
+  --shadow-lg: light-dark(
+    0 24px 64px -18px rgba(14, 21, 37, 0.18),
+    0 28px 72px -18px rgba(0, 0, 0, 0.78)
+  );
+
+  /* Typography */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1160px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-py: clamp(4.25rem, 8vw, 6.75rem);
+  --header-h: 72px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+}
+
+/* ==========================================================================
+   Non-color Theme Branching (Toggle Icon Visibility)
+   Default (light): show moon icon ("Switch to dark theme").
+   Dark active (via OS dark + not forced light, or forced dark): show sun icon.
+   ========================================================================== */
+
+.theme-toggle .theme-option-light {
+  display: none;
+}
+
+.theme-toggle .theme-option-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-option-light {
+    display: inline-flex;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-option-dark {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-option-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-option-dark {
+  display: none;
+}

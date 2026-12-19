@@ -1,20 +1,915 @@
-<html>
-    <body>
-        test
-        <br/>
+<!DOCTYPE html>
+<html lang="en">
 
-        <form name="contact" method="POST" data-netlify-recaptcha="true" data-netlify="true">
-            <p>
-              <label>Email: <input type="text" name="name" /></label>
-            </p>
-            <p>
-              <label>Message: <textarea name="message"></textarea></label>
-            </p>
-            <div data-netlify-recaptcha="true"></div>
-            <p>
-              <button type="submit">Send</button>
-            </p>
-          </form>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) { }
+  </script>
 
-    </body>
+  <title>Daniele Galluccio — Banking Technology Executive, Non-Executive Director &amp; Speaker</title>
+  <meta name="description"
+    content="Daniele Galluccio is a senior banking technology executive, Non-Executive Director, international keynote speaker, and expert advisor specializing in Tier-1 banking modernization, enterprise AI, and mobile cybersecurity.">
+  <meta name="author" content="Daniele Galluccio">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Open Graph / Social Share Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daniele Galluccio — Banking Technology Executive, N.E.D. &amp; Speaker">
+  <meta property="og:description"
+    content="International keynote speaker, Non-Executive Director, and banking technology leader scaling platforms for 28M+ customers across Retail, Business Banking &amp; Capital Markets.">
+  <meta property="og:image" content="/assets/images/profile.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daniele Galluccio — Banking Technology Executive, N.E.D. &amp; Speaker">
+  <meta name="twitter:description"
+    content="Banking technology executive, Non-Executive Director, international speaker (MEBIS, FinovateEurope, droidcon), and expert advisor (GLG, OfficeHours).">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/effects.css">
+
+  <!-- Structured Data (Executive Discoverability) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Daniele Galluccio",
+      "jobTitle": "Head of Software Engineering & Non-Executive Director",
+      "description": "Senior banking technology executive, Non-Executive Director, international conference speaker, and expert advisor across Retail Banking, Business Banking, Capital Markets, AI transformation, and mobile cybersecurity.",
+      "url": "https://danielegalluccio.github.io/",
+      "sameAs": [
+        "https://www.linkedin.com/in/danielegalluccio",
+        "https://github.com/danielegalluccio"
+      ],
+      "knowsAbout": [
+        "Banking Technology Leadership",
+        "Digital Banking Modernization",
+        "Enterprise AI Transformation",
+        "Mobile Cybersecurity",
+        "Non-Executive Board Governance",
+        "Capital Markets Technology",
+        "Developer Experience",
+        "M&A Technology Due Diligence"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Quantic School of Business and Technology"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Politecnico di Torino"
+        }
+      ]
+    }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Executive Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Daniele Galluccio home">
+        <span class="brand-mark" aria-hidden="true">DG</span>
+        <span>
+          <span class="brand-name">Daniele Galluccio</span>
+          <span class="brand-sub">Executive · N.E.D. · Speaker</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#speaking">Speaking</a></li>
+          <li><a href="#ned">Board &amp; N.E.D.</a></li>
+          <li><a href="#advisory">Advisory</a></li>
+          <li><a href="#career">Trajectory</a></li>
+          <li><a href="#connect">Connect</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" title="Toggle color theme">
+          <span class="theme-option-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+          <span class="theme-option-dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+        </button>
+
+        <a href="https://www.linkedin.com/in/danielegalluccio" target="_blank" rel="noopener noreferrer"
+          class="icon-btn" aria-label="Follow Daniele Galluccio on LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+          </svg>
+        </a>
+
+        <a href="#inquiry-form" class="btn btn-primary btn-sm header-book-cta">
+          Get in Touch
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false"
+          aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav" class="mobile-nav" hidden>
+    <ul class="mobile-nav-list">
+      <li><a href="#speaking">Public Speaking</a></li>
+      <li><a href="#ned">Board &amp; N.E.D.</a></li>
+      <li><a href="#advisory">Expert Advisory</a></li>
+      <li><a href="#career">Career Trajectory</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+    <div class="mobile-nav-actions">
+      <a href="#inquiry-form" class="btn btn-primary btn-sm">Get in Touch</a>
+      <a href="https://www.linkedin.com/in/danielegalluccio" target="_blank" rel="noopener noreferrer"
+        class="btn btn-secondary btn-sm">
+        Follow on LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         1. Executive Hero
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-grid-pattern"></div>
+        <div class="hero-aurora" id="hero-aurora"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>UK · EMEA · Global Financial Services</span>
+          </div>
+
+          <h1 class="hero-title">
+            Architecting resilient <em>banking platforms</em> &amp; AI transformation at enterprise scale.
+          </h1>
+
+          <p class="hero-summary">
+            Senior technology executive, <strong>Non-Executive Director</strong>, and international keynote speaker with
+            deep leadership across <strong>Retail Banking, Business Banking, and Capital Markets</strong>—aligning
+            engineering strategy, governance, and AI adoption with commercial outcomes.
+          </p>
+
+          <ul class="hero-pillars" aria-label="Core executive pillars">
+            <li>International Speaker</li>
+            <li>Non-Executive Director</li>
+            <li>Expert Advisor (GLG · OfficeHours)</li>
+            <li>Tier-1 Banking Technology</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#inquiry-form" class="btn btn-primary" data-preselect-topic="Speaking / Keynote Invitation">
+              Invite Me to Speak
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="#inquiry-form" class="btn btn-secondary"
+              data-preselect-topic="Executive / Board (N.E.D.) Conversation">
+              Executive &amp; Board Inquiries
+            </a>
+            <a href="https://www.linkedin.com/in/danielegalluccio" target="_blank" rel="noopener noreferrer"
+              class="btn btn-ghost">
+              Follow on LinkedIn
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="portrait-stage" aria-label="Executive profile summary">
+          <div class="portrait-card spotlight-card">
+            <div class="portrait-frame">
+              <img src="/assets/images/profile.png" alt="Portrait of Daniele Galluccio" width="460" height="460"
+                fetchpriority="high" decoding="async">
+              <div class="portrait-scrim" aria-hidden="true"></div>
+              <div class="portrait-caption">
+                <p class="portrait-name">Daniele Galluccio</p>
+                <p class="portrait-role">Head of Software Engineering · N.E.D.</p>
+              </div>
+            </div>
+            <div class="portrait-meta-bar">
+              <div class="portrait-meta-item">
+                <span class="portrait-meta-label">Credentials</span>
+                <span class="portrait-meta-value">EMBA · TOGAF 9 · CFI</span>
+              </div>
+              <div class="portrait-meta-item">
+                <span class="portrait-meta-label">Stages</span>
+                <span class="portrait-meta-value">MEBIS · Finovate · droidcon</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Impact Signal Bar
+         ==================================================================== -->
+    <section class="metrics-band" aria-label="Executive impact metrics">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-item reveal">
+            <p class="metric-value" data-counter data-target="28" data-suffix="M+">28M+</p>
+            <p class="metric-label">Customers &amp; 7B Annual Logons</p>
+            <p class="metric-detail">Enterprise digital platforms spanning six regulated banking brands.</p>
+          </div>
+          <div class="metric-item reveal">
+            <p class="metric-value" data-counter data-target="400" data-suffix="+">400+</p>
+            <p class="metric-label">Global Engineers Led</p>
+            <p class="metric-detail">Scaled distributed organizations across the UK, EMEA, India, USA &amp; APAC.</p>
+          </div>
+          <div class="metric-item reveal">
+            <p class="metric-value" data-counter data-target="70" data-prefix="£" data-suffix="M">£70M</p>
+            <p class="metric-label">Budget &amp; M&amp;A Stewardship</p>
+            <p class="metric-detail">Financial planning, strategic due diligence, and multimillion-pound savings.</p>
+          </div>
+          <div class="metric-item reveal">
+            <p class="metric-value" data-counter data-target="87" data-suffix="%">87%</p>
+            <p class="metric-label">Defect Reduction &amp; 3 Awards</p>
+            <p class="metric-detail">30% faster delivery cycles and three industry awards in the last two years.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. Public Speaking & Thought Leadership
+         ==================================================================== -->
+    <section class="section" id="speaking">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="eyebrow">Public Speaking &amp; Thought Leadership</p>
+            <h2 class="section-title">International voice on <em>banking modernization</em>, AI &amp; resilience.</h2>
+            <p class="section-lead">
+              Keynote speaker and panelist at leading financial innovation and engineering summits across Europe and the
+              Middle East—bridging boardroom strategy with modern platform execution.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="open-speaker-kit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+            </svg>
+            Speaker Kit &amp; Bio
+          </button>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter speaking engagements by focus">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All Engagements</button>
+          <button type="button" class="filter-pill" data-filter="mena-banking" aria-pressed="false">MENA &amp;
+            Banking</button>
+          <button type="button" class="filter-pill" data-filter="fintech-risk" aria-pressed="false">Fintech &amp;
+            Risk</button>
+          <button type="button" class="filter-pill" data-filter="engineering-devex" aria-pressed="false">Engineering
+            &amp; Mobile</button>
+        </div>
+
+        <div class="speaking-grid" id="speaking-grid">
+          <article class="card spotlight-card talk-card reveal" data-category="mena-banking">
+            <div class="card-meta-row">
+              <span class="tag">MENA Banking Forum</span>
+              <span class="card-location">Middle East</span>
+            </div>
+            <h3 class="card-title">Middle East Banking Innovation Summit (MEBIS)</h3>
+            <p class="card-body">
+              Executive perspective on bank modernization agendas, cloud-native transformation, and balancing rapid
+              digital customer innovation with institutional resilience across regional financial hubs.
+            </p>
+            <div class="card-footer">
+              <span class="card-topics-label">Digital Banking · AI · Modernization</span>
+              <a href="#inquiry-form" class="btn btn-ghost btn-sm"
+                data-preselect-topic="Speaking / Keynote Invitation">Inquire →</a>
+            </div>
+          </article>
+
+          <article class="card spotlight-card talk-card reveal" data-category="fintech-risk">
+            <div class="card-meta-row">
+              <span class="tag">Financial Innovation</span>
+              <span class="card-location">London · Europe</span>
+            </div>
+            <h3 class="card-title">FinovateEurope</h3>
+            <p class="card-body">
+              Industry speaker and panelist addressing banking risk, regulatory resilience, and pragmatic adoption of
+              emerging technologies and AI within large-scale regulated institutions.
+            </p>
+            <div class="card-footer">
+              <span class="card-topics-label">Risk Resilience · Emerging Tech</span>
+              <a href="#inquiry-form" class="btn btn-ghost btn-sm"
+                data-preselect-topic="Speaking / Keynote Invitation">Inquire →</a>
+            </div>
+          </article>
+
+          <article class="card spotlight-card talk-card reveal" data-category="engineering-devex">
+            <div class="card-meta-row">
+              <span class="tag">Engineering Leadership</span>
+              <span class="card-location">London · UK</span>
+            </div>
+            <h3 class="card-title">droidcon London &amp; TechLead Summit</h3>
+            <p class="card-body">
+              Practitioner insights on mobile cybersecurity, scaling mobile Developer Experience (DevEx), and closing
+              the leadership gap between platform health and enterprise delivery velocity.
+            </p>
+            <div class="card-footer">
+              <span class="card-topics-label">Mobile Cybersecurity · DevEx</span>
+              <a href="#inquiry-form" class="btn btn-ghost btn-sm"
+                data-preselect-topic="Speaking / Keynote Invitation">Inquire →</a>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subsection-heading reveal">Signature Keynote &amp; Boardroom Themes</h3>
+        <div class="themes-grid">
+          <div class="card spotlight-card theme-card reveal">
+            <div class="theme-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z" />
+                <circle cx="9.5" cy="14" r="1" />
+                <circle cx="14.5" cy="14" r="1" />
+              </svg>
+            </div>
+            <h4>AI from Experimentation to Regulated Production</h4>
+            <p>Deploying agentic workflows, RAG, and ML safely inside financial services with measurable ROI and
+              governance.</p>
+          </div>
+
+          <div class="card spotlight-card theme-card reveal">
+            <div class="theme-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h4>Mobile Cybersecurity &amp; Channel Resilience</h4>
+            <p>Architecting secure, high-availability digital banking channels engineered for billions of annual
+              customer sessions.</p>
+          </div>
+
+          <div class="card spotlight-card theme-card reveal">
+            <div class="theme-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
+              </svg>
+            </div>
+            <h4>Engineering Operating Models &amp; DevEx</h4>
+            <p>Transforming multi-brand engineering organizations through KPI discipline, platform engineering, and
+              DevSecOps.</p>
+          </div>
+
+          <div class="card spotlight-card theme-card reveal">
+            <div class="theme-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M2 20h20M5 20V8l7-5 7 5v12" />
+                <path d="M9 20v-6h6v6" />
+              </svg>
+            </div>
+            <h4>Boardroom Tech Governance &amp; M&amp;A Readiness</h4>
+            <p>Evaluating technology fit, architectural maturity, and value creation potential across strategic
+              acquisitions and boards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. Non-Executive Director (N.E.D.) Experience (NDA-Safe)
+         ==================================================================== -->
+    <section class="section section-bordered" id="ned">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="eyebrow">Board Governance &amp; Non-Executive Leadership</p>
+            <h2 class="section-title">Non-Executive Director <em>oversight</em> built on enterprise rigor.</h2>
+            <p class="section-lead">
+              Over six years of continuous N.E.D. board service bringing independent technical challenge, commercial
+              discipline, and governance maturity across diverse industries and company stages.
+            </p>
+          </div>
+        </div>
+
+        <div class="ned-layout">
+          <div class="ned-statement-card spotlight-card reveal">
+            <div>
+              <div class="ned-badge-row">
+                <span class="tag">2019 — Present</span>
+                <span class="tag">Multi-Sector Boards</span>
+              </div>
+            </div>
+
+            <blockquote class="ned-quote">
+              “Translating complex technology decisions into defensible intellectual property, resilient operations, and
+              boardroom clarity.”
+            </blockquote>
+
+            <p class="ned-subtext">
+              Supporting leadership teams and investors across the UK and Europe from early seed foundations through
+              international scale—combining executive banking discipline with entrepreneurial agility.
+            </p>
+
+            <div class="ned-nda-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>Specific board appointments held under NDA · References available on request</span>
+            </div>
+          </div>
+
+          <div class="ned-pillars-grid">
+            <article class="card spotlight-card ned-pillar reveal">
+              <div class="ned-pillar-head">
+                <h3>Cross-Industry &amp; Seed-to-Scale Guidance</h3>
+                <span class="ned-pillar-num">01</span>
+              </div>
+              <p>
+                Advising ventures across varied sectors from Seed stage through commercial expansion—aligning product
+                architecture, capital allocation, and engineering hiring with investor milestones.
+              </p>
+            </article>
+
+            <article class="card spotlight-card ned-pillar reveal">
+              <div class="ned-pillar-head">
+                <h3>Technology Strategy, Patents &amp; Industry Awards</h3>
+                <span class="ned-pillar-num">02</span>
+              </div>
+              <p>
+                Providing direct technical counsel that has helped portfolio businesses establish defensible
+                architectures, achieve patent milestones, and earn competitive industry recognition.
+              </p>
+            </article>
+
+            <article class="card spotlight-card ned-pillar reveal">
+              <div class="ned-pillar-head">
+                <h3>Risk Governance, Compliance &amp; M&amp;A Due Diligence</h3>
+                <span class="ned-pillar-num">03</span>
+              </div>
+              <p>
+                Bringing Tier-1 financial services discipline to board risk registers, cybersecurity posture, regulatory
+                readiness, and technical due diligence for strategic acquisitions.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. Expert Contributor & Industry Advisory
+         ==================================================================== -->
+    <section class="section section-bordered" id="advisory">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="eyebrow">Expert Contributor &amp; Advisory Networks</p>
+            <h2 class="section-title">Trusted <em>subject-matter voice</em> for investors &amp; technology leaders.</h2>
+            <p class="section-lead">
+              Engaged by global insight networks, executive leadership teams, and engineering communities to provide
+              candid, practitioner-tested guidance on architecture, AI, and transformation.
+            </p>
+          </div>
+        </div>
+
+        <div class="expert-grid">
+          <article class="card spotlight-card expert-card reveal">
+            <p class="expert-kicker">Institutional Insight Network</p>
+            <h3 class="expert-name">GLG</h3>
+            <p class="expert-desc">
+              Council member advising institutional investors, private equity teams, and enterprise leaders on digital
+              banking modernization, cloud infrastructure, and engineering operating models.
+            </p>
+          </article>
+
+          <article class="card spotlight-card expert-card reveal">
+            <p class="expert-kicker">Executive Advisory Platform</p>
+            <h3 class="expert-name">OfficeHours</h3>
+            <p class="expert-desc">
+              On-demand strategic consultations helping technology executives and founders navigate scaling challenges,
+              vendor architecture choices, and high-stakes delivery transformations.
+            </p>
+          </article>
+
+          <article class="card spotlight-card expert-card reveal">
+            <p class="expert-kicker">Engineering Mentorship</p>
+            <h3 class="expert-name">CodeMentor</h3>
+            <div class="expert-rating" aria-label="5 out of 5 star rating">
+              <span aria-hidden="true">★★★★★</span>
+              <span>5-Star Rated Mentor</span>
+            </div>
+            <p class="expert-desc">
+              Top-rated mentor guiding senior engineers, architects, and emerging leaders on system design, cloud-native
+              modernization, and career progression into executive leadership.
+            </p>
+          </article>
+
+          <article class="card spotlight-card expert-card reveal">
+            <p class="expert-kicker">Panels &amp; Open Community</p>
+            <h3 class="expert-name">Currnt &amp; Technical Honors</h3>
+            <p class="expert-desc">
+              Expert panel contributor on Currnt.com, GitHub Arctic Code Vault Contributor, and Top 15% StackOverflow
+              contributor—combining boardroom perspective with lasting engineering craft.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. Executive Career Arc ("A Nod to Work Experience")
+         ==================================================================== -->
+    <section class="section section-bordered" id="career">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="eyebrow">Executive Trajectory</p>
+            <h2 class="section-title">A brief nod to <em>25+ years</em> of delivery &amp; scale.</h2>
+            <p class="section-lead">
+              Spanning Tier-1 retail, commercial, and capital markets banking alongside regulated enterprise
+              SaaS—combining hands-on architectural roots with C-suite strategy and P&amp;L execution.
+            </p>
+          </div>
+          <a href="https://www.linkedin.com/in/danielegalluccio" target="_blank" rel="noopener noreferrer"
+            class="btn btn-secondary">
+            Full Career on LinkedIn
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item spotlight-card reveal">
+            <div>
+              <div class="timeline-period">2022 — Present</div>
+              <div class="timeline-org">Lloyds Banking Group · London</div>
+            </div>
+            <div>
+              <h3 class="timeline-role">Head of Software Engineering</h3>
+              <p class="timeline-summary">
+                Leading enterprise engineering and mobile strategy across six banking group brands, aligning
+                architecture, AI adoption, and regulatory expectations for one of the UK's largest digital banking
+                ecosystems.
+              </p>
+              <ul class="timeline-highlights">
+                <li>28M+ Customers &amp; 7B Annual Logons</li>
+                <li>400+ Mobile Engineers · 30% Faster Cycle Time</li>
+                <li>AI Productionization &amp; M&amp;A Due Diligence</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item spotlight-card reveal">
+            <div>
+              <div class="timeline-period">2021 — 2022</div>
+              <div class="timeline-org">Genpact (PVAI) · Global</div>
+            </div>
+            <div>
+              <h3 class="timeline-role">VP of Software Engineering</h3>
+              <p class="timeline-summary">
+                Refactored mission-critical regulated SaaS architecture for scale and delivered the first AI-powered
+                end-to-end pharmacovigilance platform across geographically dispersed global teams.
+              </p>
+              <ul class="timeline-highlights">
+                <li>~300 Engineers (India · USA · Israel)</li>
+                <li>End-to-End AI SaaS Modernization</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item spotlight-card reveal">
+            <div>
+              <div class="timeline-period">2016 — 2020</div>
+              <div class="timeline-org">MyMeds&amp;Me · London</div>
+            </div>
+            <div>
+              <h3 class="timeline-role">Chief of Software Engineering</h3>
+              <p class="timeline-summary">
+                Owned enterprise architecture, public cloud migration, ML integration, compliance/business continuity
+                governance, and board-level technology ROI reporting.
+              </p>
+              <ul class="timeline-highlights">
+                <li>Board &amp; CTO Reporting</li>
+                <li>Public Cloud &amp; ML Adoption</li>
+                <li>ISO / Audit &amp; Business Continuity</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item spotlight-card reveal">
+            <div>
+              <div class="timeline-period">1997 — 2016</div>
+              <div class="timeline-org">Kavamala (CTO) &amp; Global Banking Advisory</div>
+            </div>
+            <div>
+              <h3 class="timeline-role">CTO, Director &amp; Capital Markets Architect</h3>
+              <p class="timeline-summary">
+                Architected a Tier-1 bank's global trade store (2.5B+ records across Credit, Derivatives, Fixed Income
+                &amp; FX), cut enterprise defects by 87%, and advised global institutions including Deutsche Bank,
+                Merrill Lynch, AKBANK, Tesco, and Deloitte.
+              </p>
+              <ul class="timeline-highlights">
+                <li>Capital Markets &amp; HFT Trade Store</li>
+                <li>EMEA, USA &amp; APAC Delivery</li>
+                <li>£500k+/yr Efficiency Gains</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="credentials-strip reveal" aria-label="Executive education and certifications">
+          <div class="credential-group">
+            <h4>Executive Education</h4>
+            <p><strong>Executive MBA</strong> — Quantic School of Business &amp; Technology<br>Computer Engineering —
+              Politecnico di Torino</p>
+          </div>
+          <div class="credential-group">
+            <h4>Architecture, Finance &amp; AI</h4>
+            <p>TOGAF 9 Certified · CFI Corporate Finance Foundations · Harvard ManageMentor (Change Management) ·
+              Agentic AI (Google/Kaggle)</p>
+          </div>
+          <div class="credential-group">
+            <h4>Global Readiness &amp; Languages</h4>
+            <p>Fluent English, Native Italian, Fluent French · Extensive leadership across UK, Europe, EMEA, India, USA
+              &amp; APAC</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. Engagement Hub: Direct Pathways + Netlify Inquiry Form
+         ==================================================================== -->
+    <section class="section section-bordered" id="connect">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="eyebrow">Engage &amp; Collaborate</p>
+            <h2 class="section-title">Start a <em>conversation</em>.</h2>
+            <p class="section-lead">
+              Whether inviting me to speak at an international summit, requesting an advisory session, or exploring
+              senior executive and board opportunities across Europe and the Middle East—reach out directly below.
+            </p>
+          </div>
+        </div>
+
+        <div class="engage-grid">
+          <!-- Engagement Pathways -->
+          <!-- <div class="engage-panel reveal">
+            <h3 class="panel-heading">Ways to Work Together</h3>
+            <p class="panel-lead">
+              Select an engagement track to pre-fill the inquiry form, or connect directly on LinkedIn.
+            </p>
+
+            <div class="engage-channels">
+              <button type="button" class="channel-card spotlight-card" data-preselect-topic="Speaking / Keynote Invitation" data-focus-form>
+                <span class="channel-kicker">Conferences &amp; Summits</span>
+                <span class="channel-title">Invite Me to Speak →</span>
+                <span class="channel-desc">Keynotes, executive panels, and fireside chats on banking modernization, AI, and mobile cybersecurity.</span>
+              </button>
+
+              <button type="button" class="channel-card spotlight-card" data-preselect-topic="Executive / Board (N.E.D.) Conversation" data-focus-form>
+                <span class="channel-kicker">Leadership &amp; Governance</span>
+                <span class="channel-title">Executive &amp; N.E.D. Mandates →</span>
+                <span class="channel-desc">Confidential conversations regarding senior technology leadership, Director/CIO roles, and Non-Executive boards.</span>
+              </button>
+
+              <button type="button" class="channel-card spotlight-card" data-preselect-topic="Advisory / Expert Consultation" data-focus-form>
+                <span class="channel-kicker">Strategic Counsel</span>
+                <span class="channel-title">Advisory &amp; Due Diligence →</span>
+                <span class="channel-desc">Architecture reviews, M&amp;A technical due diligence, and board-level technology strategy consultations.</span>
+              </button>
+
+              <a href="https://www.linkedin.com/in/danielegalluccio" target="_blank" rel="noopener noreferrer" class="channel-card spotlight-card">
+                <span class="channel-kicker">Executive Network</span>
+                <span class="channel-title">Follow &amp; Connect on LinkedIn ↗</span>
+                <span class="channel-desc">Stay updated on upcoming conference appearances, leadership reflections, and banking technology insights.</span>
+              </a>
+            </div>
+          </div> -->
+
+          <!-- Upgraded Netlify Inquiry Form -->
+          <div class="engage-panel reveal" id="inquiry-form">
+            <h3 class="panel-heading">Send a Direct Inquiry</h3>
+            <p class="panel-lead">
+              Ideal for conference invitations, confidential executive or N.E.D. conversations, and advisory requests.
+            </p>
+
+            <div class="topic-chips" role="group" aria-label="Quick select inquiry topic">
+              <button type="button" class="topic-chip" data-topic="Speaking / Keynote Invitation"
+                aria-pressed="true">Speaking Invitation</button>
+              <button type="button" class="topic-chip" data-topic="Executive / Board (N.E.D.) Conversation"
+                aria-pressed="false">Executive / Board</button>
+              <button type="button" class="topic-chip" data-topic="Advisory / Expert Consultation"
+                aria-pressed="false">Advisory</button>
+              <button type="button" class="topic-chip" data-topic="General Inquiry"
+                aria-pressed="false">General</button>
+            </div>
+
+            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form"
+              id="contact-form" novalidate>
+              <input type="hidden" name="form-name" value="contact">
+              <p class="honeypot">
+                <label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+              </p>
+
+              <div class="field">
+                <label for="topic">Inquiry Topic</label>
+                <span id="topic-hint" class="field-hint">Helps route and prioritize your message</span>
+                <select id="topic" name="topic" required aria-describedby="topic-hint" data-error="topic-error">
+                  <option value="Speaking / Keynote Invitation" selected>Speaking / Keynote Invitation</option>
+                  <option value="Executive / Board (N.E.D.) Conversation">Executive / Board (N.E.D.) Conversation
+                  </option>
+                  <option value="Advisory / Expert Consultation">Advisory / Expert Consultation</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+                <div id="topic-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please select an inquiry topic.
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Your Name</label>
+                  <span id="name-hint" class="field-hint">Full name and optionally your organization</span>
+                  <input type="text" id="name" name="name" required minlength="2" autocomplete="name"
+                    placeholder="e.g., Sarah Al Mansoori — Executive Search / Summit Program" aria-describedby="name-hint"
+                    data-error="name-error">
+                  <div id="name-error" class="error-msg">
+                    <span role="img" aria-label="Error">⚠</span> Please enter your name (at least 2 characters).
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="email">Work Email</label>
+                  <span id="email-hint" class="field-hint">Format: name@organization.com</span>
+                  <input type="email" id="email" name="email" required autocomplete="email"
+                    placeholder="you@organization.com" aria-describedby="email-hint" data-error="email-error">
+                  <div id="email-error" class="error-msg">
+                    <span role="img" aria-label="Error">⚠</span> Please enter a valid email address (e.g.,
+                    you@organization.com).
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="message">Message</label>
+                <span id="message-hint" class="field-hint">Include event dates/location, mandate context, or key
+                  topics</span>
+                <textarea id="message" name="message" required minlength="10"
+                  placeholder="Share a brief overview of your event, board/executive mandate, or advisory topic…"
+                  aria-describedby="message-hint" data-error="message-error"></textarea>
+                <div id="message-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please include a short message (at least 10 characters).
+                </div>
+              </div>
+
+              <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                Send Inquiry
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        © <span id="current-year">2026</span> Daniele Galluccio. Banking Technology Executive, Non-Executive Director
+        &amp; International Speaker.
+      </p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/danielegalluccio" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="#connect">Contact</a>
+        <a href="#speaking">Speaking</a>
+        <a href="#ned">N.E.D.</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog: Speaker Kit & Executive Bio -->
+  <dialog id="speaker-kit-dialog" class="modal-dialog" closedby="any" aria-labelledby="speaker-kit-title">
+    <div class="modal-header">
+      <h2 id="speaker-kit-title" class="modal-title">Speaker Kit &amp; Executive Bio</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close speaker kit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="bio-box">
+        <div class="bio-box-head">
+          <span>Short Program Bio (~60 Words)</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="short-bio">Copy Bio</button>
+        </div>
+        <p id="short-bio">
+          Daniele Galluccio is a senior banking technology executive, Non-Executive Director, and international speaker
+          with 25+ years of experience across Retail Banking, Business Banking, and Capital Markets. Currently Head of
+          Software Engineering at Lloyds Banking Group, he leads enterprise engineering for 28M+ customers across six
+          brands and advises boards and global leaders on AI transformation, mobile cybersecurity, and digital
+          modernization.
+        </p>
+      </div>
+
+      <div class="bio-box">
+        <div class="bio-box-head">
+          <span>Full Keynote Introduction (~140 Words)</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="long-bio">Copy Bio</button>
+        </div>
+        <p id="long-bio">
+          Daniele Galluccio is an internationally recognized banking technology leader, Non-Executive Director, and
+          thought leader in mobile cybersecurity, enterprise AI, and engineering transformation. Across Retail, Business
+          Banking, and Capital Markets, he has scaled global engineering organizations of 300–400+ professionals,
+          overseen £70M budgets and strategic M&amp;A due diligence, and led award-winning digital platforms serving
+          28M+ customers and 7 billion annual logons. Beyond executive banking leadership, Daniele has served as a
+          Non-Executive Director since 2019 guiding ventures from Seed stage through patents, awards, and commercial
+          scale, and contributes as an expert advisor with GLG and OfficeHours. He holds an Executive MBA, a Computer
+          Engineering degree from Politecnico di Torino, and TOGAF 9 certification, and speaks regularly at forums
+          including MEBIS, FinovateEurope, and droidcon London.
+        </p>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <a href="/assets/images/profile.png" download="Daniele-Galluccio-Headshot.png" class="btn btn-secondary btn-sm">
+        Download Headshot (PNG)
+      </a>
+      <button type="button" class="btn btn-primary btn-sm" id="speaker-kit-inquire">
+        Invite Daniele to Speak →
+      </button>
+    </div>
+  </dialog>
+
+  <script src="/js/data.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</body>
+
 </html>
